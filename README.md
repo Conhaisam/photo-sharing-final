@@ -5,29 +5,26 @@
 
 ## Chạy trên GitHub Codespaces
 
-1. **Code → Codespaces → Create codespace on main.** Thư viện được cài tự động.
-2. Khai báo 2 biến môi trường (Codespaces secrets hoặc file `photo-sharing-server/.env`):
-   ```
-   DB_URL=<MongoDB Atlas connection string>
-   SESSION_SECRET=<chuỗi ngẫu nhiên bất kỳ>
-   ```
-   MongoDB Atlas cần cho phép IP `0.0.0.0/0` trong **Network Access**.
+1. **Code → Codespaces → Create codespace on main.**
+2. File `photo-sharing-server/.env` đã có sẵn `DB_URL` (database MongoDB Atlas dùng cho bài) và `SESSION_SECRET`, nên không cần cấu hình thêm. Muốn dùng database khác thì sửa `DB_URL` trong file này.
 3. Terminal 1 – backend:
    ```
    cd photo-sharing-server
+   npm install
    node ./db/dbLoad.js
    npm start
    ```
 4. Terminal 2 – frontend:
    ```
    cd photo-sharing-v1
+   npm install
    npm start
    ```
 5. Mở cổng **3000** (tab PORTS).
 
 ## Chạy trên máy
 
-Giống các bước 2–4, rồi mở `http://localhost:3000`.
+Làm bước 3–4, rồi mở `http://localhost:3000`.
 
 ## Tài khoản mẫu
 
